@@ -10,6 +10,7 @@ import Footer from "@/components/layout/footer";
 import HealthCard from "@/components/health/health-card";
 import { Download, Filter } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { HealthReport } from "@shared/schema";
 
 export default function Reports() {
   const { toast } = useToast();
@@ -19,13 +20,13 @@ export default function Reports() {
   const reportsPerPage = 4;
 
   // Fetch user's health reports
-  const { data: reports = [], isLoading, error } = useQuery({
+  const { data: reports = [], isLoading, error } = useQuery<HealthReport[]>({
     queryKey: ["/api/reports", user?.id],
     enabled: !!user,
   });
 
   // Filter reports based on selected type
-  const filteredReports = reports.filter((report: any) => 
+  const filteredReports = reports.filter((report) => 
     filter === "all" || report.type === filter
   );
 
@@ -158,7 +159,7 @@ export default function Reports() {
                   </p>
                 </div>
               ) : (
-                paginatedReports.map((report: any) => (
+                paginatedReports.map((report) => (
                   <HealthCard
                     key={report.id}
                     report={report}

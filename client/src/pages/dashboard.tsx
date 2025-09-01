@@ -6,9 +6,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
+import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { authService } from "@/lib/auth";
 import { healthAPI } from "@/lib/api";
+import { HealthReport } from "@shared/schema";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import RiskBadge from "@/components/health/risk-badge";
@@ -33,7 +35,7 @@ export default function Dashboard() {
   }, [user, setLocation]);
 
   // Fetch user's health reports
-  const { data: reports = [], isLoading: reportsLoading } = useQuery({
+  const { data: reports = [], isLoading: reportsLoading } = useQuery<HealthReport[]>({
     queryKey: ["/api/reports", user?.id],
     enabled: !!user,
   });
@@ -278,7 +280,7 @@ export default function Dashboard() {
                   </div>
                 ) : reports.length > 0 ? (
                   <div className="space-y-4">
-                    {reports.slice(0, 3).map((report: any) => (
+                    {reports.slice(0, 3).map((report) => (
                       <div key={report.id} className={`p-4 rounded-lg ${
                         report.riskLevel === 'low' ? 'health-card-low' :
                         report.riskLevel === 'medium' ? 'health-card-medium' :
@@ -292,7 +294,7 @@ export default function Dashboard() {
                           }`}>
                             {report.title}
                           </span>
-                          <RiskBadge level={report.riskLevel} />
+                          <RiskBadge level={report.riskLevel as "low" | "medium" | "high"} />
                         </div>
                         <p className={`text-sm mb-2 ${
                           report.riskLevel === 'low' ? 'text-green-600' :
@@ -337,7 +339,7 @@ export default function Dashboard() {
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Risk Factors</span>
                     <span className="text-sm font-medium text-amber-600" data-testid="text-risk-factors">
-                      {reports.filter((r: any) => r.riskLevel !== 'low').length} identified
+                      {reports.filter((r) => r.riskLevel !== 'low').length} identified
                     </span>
                   </div>
                   <div className="flex items-center justify-between">

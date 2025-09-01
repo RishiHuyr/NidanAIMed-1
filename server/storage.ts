@@ -110,6 +110,7 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id,
+      phone: insertUser.phone || null,
       createdAt: new Date(),
     };
     this.users.set(id, user);
@@ -121,6 +122,10 @@ export class MemStorage implements IStorage {
     const report: HealthReport = {
       ...insertReport,
       id,
+      description: insertReport.description || null,
+      recommendations: insertReport.recommendations || null,
+      fileUrl: insertReport.fileUrl || null,
+      findings: insertReport.findings || null,
       createdAt: new Date(),
     };
     this.healthReports.set(id, report);
